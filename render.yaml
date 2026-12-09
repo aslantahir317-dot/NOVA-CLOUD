@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nova-cloud-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: NOVA_API_KEY
+        generateValue: true
+      - key: MODEL_NAME
+        value: gemma-3-1b
+      - key: MODEL_BASE_URL
+        sync: false
+      - key: MODEL_API_KEY
+        sync: false
